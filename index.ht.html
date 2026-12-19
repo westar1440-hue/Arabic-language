@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>منصة الضاد الثانوية</title>
+<meta name="claude:search" content="منصة تفاعلية بالعربية لليوم العالمي للغة العربية لطالبات المرحلة الثانوية. فيها مسابقة في النحو والبلاغة والأدب، وإملاء، وترتيب الأبيات والحِكم، ومطابقة المفردات، وتصنيف الجمل. ألوانها زمردية وعنابية مع ذهبي.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+/* لوحة للمرحلة الثانوية: زمردي وعنابي مع ذهبي ولمسات جواهر هادئة. التخطيط: واجهة ثم بطاقات ألعاب ثم شاشة لعب واحدة */
+:root{--bg:#f4f0f7;--card:#ffffff;--ink:#2b1b3d;--soft:#6a5a80;--line:#ddd3e6;--teal:#0f766e;--on-teal:#ffffff;--gold:#d9a441;--night:#3b1d5a;--on-night:#ffffff;--ok:#12814a;--ok-bg:#d8f8e6;--no:#c2352f;--no-bg:#ffe1de;
+--display:"Reem Kufi","Tajawal",Tahoma,sans-serif;--body:"Tajawal",Tahoma,sans-serif;--verse:"Amiri","Traditional Arabic",serif}
+*{box-sizing:border-box}
+body{background:var(--bg) linear-gradient(180deg,#f4f0f7,#e6f1ef) fixed;color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.7}
+.wrap{max-width:980px;margin:0 auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.4;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 18px;font-weight:700;min-height:48px}
+button:hover:not(:disabled){border-color:var(--teal)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{cursor:default}
+.primary{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.school{font-family:var(--display);font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{padding:4px 14px;min-height:40px;font-size:15px}
+.hero{background-color:var(--night);background-image:linear-gradient(135deg,#2a1442,#0f766e);position:relative;overflow:hidden;color:var(--on-night);border-radius:28px;padding:28px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.hero>div{flex:1 1 320px;min-width:0}
+.hero h1{font-size:clamp(34px,6vw,58px)}
+.hero p{margin:8px 0 0}
+.theme{display:inline-block;margin-top:14px;border:1px solid var(--gold);border-radius:12px;padding:6px 14px;font-size:16px}
+.dad{font-family:var(--verse);font-weight:700;font-size:clamp(120px,22vw,200px);line-height:1.25;color:#f0b429;margin-inline:auto}
+.verse{font-family:var(--verse);font-size:clamp(20px,3.4vw,27px);text-align:center;margin:20px 0 4px}
+.by{text-align:center;color:var(--soft);font-size:15px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.game{display:flex;gap:14px;align-items:center;text-align:start;padding:18px;border-radius:20px}
+.game b{display:block;font-family:var(--display);font-size:21px}
+.game small{display:block;color:var(--soft);font-size:15px;font-weight:500}
+.badge{flex:none;width:62px;height:62px;display:grid;place-items:center;background:var(--c,var(--gold));color:#2b1b3d;font-family:var(--verse);font-size:30px;font-weight:700;clip-path:polygon(50% 0,65% 15%,85% 15%,85% 35%,100% 50%,85% 65%,85% 85%,65% 85%,50% 100%,35% 85%,15% 85%,15% 65%,0 50%,15% 35%,15% 15%,35% 15%)}
+.scores{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.score{flex:1 1 150px;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:6px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.score.turn{border-color:var(--gold)}
+.score input{border:0;background:transparent;font-weight:800;width:100%;min-width:0}
+.score strong{font-family:var(--display);font-size:28px;font-variant-numeric:tabular-nums}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar h2{font-size:26px}
+.count{color:var(--soft);font-size:15px}
+.q{font-size:clamp(22px,4vw,30px);font-weight:800;text-align:center;margin:18px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.opts button{font-size:22px;padding:16px}
+button.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+button.no{background:var(--no-bg);border-color:var(--no);color:var(--no)}
+.msg{min-height:34px;text-align:center;font-weight:800;margin:14px 0}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.slots{min-height:76px;border:2px dashed var(--line);border-radius:16px;padding:10px;margin-bottom:14px}
+.tile{font-size:28px;min-width:58px}
+.tile.used{visibility:hidden}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols>div{display:grid;gap:10px;align-content:start;min-width:0}
+.cols button{font-size:22px}
+button.sel{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fact{min-height:140px;font-size:19px;border-radius:20px}
+.fact[aria-pressed="true"]{background:var(--night);color:var(--on-night);border-color:var(--night);font-weight:500}
+.cert{position:relative;border-radius:26px;padding:10px;margin-top:18px;background:linear-gradient(135deg,#d9a441,#f2d08c,#d9a441,#0f766e,#d9a441);color:#2b1b3d}
+.cert-in{background:#fffdf5;border-radius:18px;padding:26px 16px;text-align:center;display:grid;gap:8px;border:3px dashed #d9a441}
+.cert .school{font-size:22px;color:#0f766e}
+.cert h3{font-size:clamp(34px,7vw,56px);color:#b4235a}
+.cert .name{font-family:var(--verse);font-size:clamp(34px,7vw,54px);font-weight:700;color:#0f766e;overflow-wrap:anywhere;border-bottom:3px dotted #d9a441;justify-self:center;padding-inline:24px;max-width:100%}
+.cert .count{color:#6a5a80}
+.stars{font-size:34px;letter-spacing:6px;color:#ffb000}
+.level{justify-self:center;background:#0f766e;color:#fff;border-radius:999px;padding:2px 24px;font-family:var(--display);font-size:26px}
+.cert:fullscreen{display:grid;align-content:center;padding:4vmin;border-radius:0}
+.sign{display:flex;justify-content:space-around;gap:16px;flex-wrap:wrap;margin-top:18px}
+.field{width:100%;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-around;gap:16px;flex-wrap:wrap;text-align:center}
+footer span{display:block;color:var(--soft);font-size:14px}
+button{box-shadow:0 3px 0 var(--line)}
+button.primary{box-shadow:0 3px 0 #0a4f4a}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+button.big{font-size:26px;padding:12px 32px;font-family:var(--display);font-weight:700;background:#b4235a;border-color:#b4235a;color:#fff;box-shadow:0 4px 0 #7d1540}
+.game{border:3px solid var(--c);box-shadow:0 5px 0 var(--c);transition:transform .15s}
+.game:hover:not(:disabled){border-color:var(--c);transform:translateY(-3px)}
+.school,.game b,.score strong,.bar h2{font-weight:700}
+.score{border-width:3px}.score.turn{background:#f7ecd0}
+.panel{border:3px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.opts button{background:#faf6fb}
+.tile{background:#f7ecd0;border-color:#d9a441;box-shadow:0 3px 0 #b98424}
+.progress{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:3px solid #d9a441;border-radius:22px;padding:12px 18px;margin-bottom:16px;font-weight:800}
+.hero>*{position:relative;z-index:1}
+.hero>.letters{position:absolute;inset:0;z-index:0;pointer-events:none}
+.letters span{position:absolute;font-family:var(--verse);font-weight:700;color:#f2d08c;opacity:.13;line-height:1}
+.byline{display:inline-block;background:#f2d08c;color:#2b1b3d;border-radius:999px;padding:2px 18px;font-weight:800;font-size:16px;margin-bottom:10px}
+@media (max-width:520px){.panel{padding:16px}.cols button{font-size:18px;padding:10px 6px}}
+@media (prefers-reduced-motion:no-preference){.panel{animation:in .25s ease-out}@keyframes in{from{transform:translateY(8px)}to{transform:none}}}
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+  <header class="top">
+    <div class="school">ثانوية صفية بنت حيي</div>
+    <div class="tools">
+      <button id="homeBtn">الرئيسية</button>
+      <button id="modeBtn" aria-pressed="false">تشغيل مسابقة الفريقين</button>
+      <button id="soundBtn">الصوت: يعمل</button>
+    </div>
+  </header>
+  <div class="scores" id="scores"></div>
+  <main id="app"></main>
+  <footer>
+    <div><span>إعداد المعلمة</span><b>حنان المطرفي</b></div>
+    <div><span>مديرة المدرسة</span><b>مهاء عبدالدائم</b></div>
+  </footer>
+</div>
+
+<script>
+const app=document.getElementById('app');
+const S={teams:false,turn:0,score:[0,0],solo:0,total:0,done:[],student:'',names:['فريق الفصاحة','فريق البيان'],sound:true};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const btn=(text,cls,fn)=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
+
+let audio;
+function beep(good){
+  if(!S.sound)return;
+  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    (good?[660,880]:[220,180]).forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.12;
+      o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.2)})}catch(e){}
+}
+function drawScores(){
+  const box=document.getElementById('scores');box.replaceChildren();
+  if(!S.teams){const d=el('div','score');d.append(el('b','','نقاطكِ'),el('strong','',S.solo));box.append(d);return}
+  S.names.forEach((n,i)=>{const d=el('div','score'+(S.turn===i?' turn':'')),inp=el('input');inp.id='team'+i;inp.value=n;inp.setAttribute('aria-label','اسم الفريق');inp.oninput=()=>S.names[i]=inp.value;d.append(inp,el('strong','',S.score[i]));box.append(d)});
+}
+function award(good){
+  beep(good);
+  if(good){S.total+=10;S.teams?S.score[S.turn]+=10:S.solo+=10}
+  if(S.teams)S.turn=1-S.turn;
+  drawScores();
+}
+const PRAISE=['أحسنتِ!','إجابة رائعة!','ممتازة يا فارسة الضاد!','بارك الله فيكِ!'];
+const praise=()=>PRAISE[Math.random()*PRAISE.length|0];
+function say(node,good,text){node.className='msg '+(good?'ok':'no');node.textContent=text}
+
+function panel(title,count){
+  const p=el('section','panel'),bar=el('div','bar'),c=el('span','count',count||'');
+  bar.append(el('h2','',title),c);p.append(bar);app.replaceChildren(p);return {p,c};
+}
+function finish(title,key,right,total){
+  if(!S.done.includes(key))S.done.push(key);
+  const {p}=panel(title);
+  p.append(el('div','q',total?`أجبتِ ${right} من ${total} إجابة صحيحة`:'أتممتِ التحدي'),el('div','msg ok',`مجموع نقاطكِ: ${S.total}`));
+  if(S.teams){const [a,b]=S.score;p.append(el('div','msg ok',a===b?'تعادل الفريقان':`المتصدر: ${S.names[a>b?0:1]}`))}
+  const r2=el('div','row');r2.style.marginTop='14px';r2.append(btn('العبي جولة جديدة','',()=>show(key)),btn('اختاري تحديًا آخر','',()=>go('home')));
+  p.append(r2);
+}
+
+/* [السؤال، الصواب، خطأ، خطأ] */
+const QUIZ=[
+['من قائل: «على قدر أهل العزم تأتي العزائم»؟','المتنبي','أحمد شوقي','حافظ إبراهيم'],
+['من قائل: «إذا الشعب يومًا أراد الحياة فلا بد أن يستجيب القدر»؟','أبو القاسم الشابي','نزار قباني','أبو تمام'],
+['لقب «أمير الشعراء» أُطلق على:','أحمد شوقي','المتنبي','البحتري'],
+['من واضع «العين»، أول معجم عربي؟','الخليل بن أحمد الفراهيدي','ابن منظور','الجوهري'],
+['من مؤلف «الكتاب» في النحو؟','سيبويه','ابن مالك','الزمخشري'],
+['يُنسب وضع أسس علم النحو إلى:','أبي الأسود الدؤلي','الأصمعي','ابن جني'],
+['ما نوع الصورة البيانية في: «العلمُ نورٌ»؟','تشبيه بليغ','استعارة مكنية','كناية'],
+['ما نوع الصورة في: «ضحكَ الربيعُ»؟','استعارة مكنية','تشبيه مرسل','طباق'],
+['«فلانٌ كثيرُ الرماد» كناية عن:','الكرم','الفقر','الشجاعة'],
+['الجمع بين الكلمة وضدها في الكلام يسمى:','طباقًا','جناسًا','سجعًا'],
+['تشابه اللفظين في النطق واختلافهما في المعنى يسمى:','جناسًا','طباقًا','مقابلة'],
+['علامة نصب «المعلماتِ» في: «احترمتُ المعلماتِ»:','الكسرة نيابةً عن الفتحة','الفتحة','الياء'],
+['علامة رفع «أبوكَ» في: «جاءَ أبوكَ»:','الواو نيابةً عن الضمة','الضمة','الألف'],
+['إعراب «مجتهداتٌ» في: «جاءت طالباتٌ مجتهداتٌ»:','نعت مرفوع','حال منصوب','خبر مرفوع'],
+['إعراب «العلمَ» في: «إنَّ العلمَ نورٌ»:','اسم إنَّ منصوب','مبتدأ مرفوع','مفعول به'],
+['أي الكلمات التالية ممنوعة من الصرف؟','أحمدُ','كتابٌ','طالبٌ'],
+['تنتمي العربية إلى أسرة اللغات:','السامية','الهندية الأوروبية','الصينية التبتية'],
+['ما نوع «ما» في: «ما أجملَ اللغةَ العربيةَ!»؟','تعجبية','نافية','استفهامية'],
+['في أي عام اعتمدت الأمم المتحدة العربية لغةً رسمية؟','1973م','1945م','2012م']
+];
+const SPELL=[
+['لؤلؤ','لولو','لئلؤ'],['تفاؤل','تفائل','تفأول'],['جزئي','جزءي','جزأي'],['انتصار','إنتصار','أنتصار'],['استماع','إستماع','أستماع'],
+['ظالم','ضالم','ظالن'],['ضرورة','ظرورة','ضروره'],['أولئك','اولائك','أولائك'],['اللاتي','الاتي','اللاتى'],['هذه','هاذه','هذة'],
+['بدءًا','بدأً','بدئاً'],['يقرؤون','يقرأون','يقرئون'],['ملجأ','ملجئ','ملجا'],['قراءة','قرائة','قراءه'],['بيئة','بيأة','بيءة'],['رئيس','رأيس','رءيس']
+];
+function choiceGame(key,title,items,n){
+  const qs=shuffle(items).slice(0,n);let i=0,right=0;
+  (function next(){
+    if(i===qs.length)return finish(title,key,right,n);
+    const [q,...opts]=qs[i],{p}=panel(title,`السؤال ${i+1} من ${n}`);
+    p.append(el('div','q',q));
+    const box=el('div','opts'),msg=el('div','msg'),nav=el('div','row');msg.setAttribute('role','status');
+    shuffle(opts).forEach(o=>box.append(btn(o,'',e=>{
+      const good=o===opts[0];
+      [...box.children].forEach(b=>{b.disabled=true;if(b.textContent===opts[0])b.classList.add('ok')});
+      if(!good)e.currentTarget.classList.add('no');else right++;
+      award(good);say(msg,good,good?praise():`الصواب: ${opts[0]}`);
+      nav.append(btn(i===qs.length-1?'النتيجة':'السؤال التالي','primary',()=>{i++;next()}));
+    })));
+    p.append(box,msg,nav);
+  })();
+}
+
+const WORDS=[['استعارة','تشبيه حُذف أحد طرفيه'],['طباق','الجمع بين الكلمة وضدها'],['جناس','تشابه اللفظين واختلاف المعنى'],['بلاغة','مطابقة الكلام لمقتضى الحال مع فصاحته'],['مجاز','استعمال اللفظ في غير معناه الأصلي'],['فصاحة','وضوح الكلام وحسن البيان'],['قافية','ما يتكرر في آخر أبيات القصيدة'],['اشتقاق','أخذ كلمة من أخرى مع تناسب في المعنى'],['معجم','كتاب يرتب المفردات ويشرح معانيها'],['خطابة','فن مخاطبة الجمهور للإقناع']];
+const WISDOM=['على قدر أهل العزم تأتي العزائم','وما نيل المطالب بالتمني ولكن تؤخذ الدنيا غلابا','إذا الشعب يوما أراد الحياة فلا بد أن يستجيب القدر','ومن لا يحب صعود الجبال يعش أبد الدهر بين الحفر','العلم يرفع بيوتا لا عماد لها','اطلبوا العلم من المهد إلى اللحد','خير الكلام ما قل ودل','الوقت كالسيف إن لم تقطعه قطعك'];
+function orderGame(key,title,items,n){
+  const qs=shuffle(items).slice(0,n);let i=0,right=0;
+  (function next(){
+    if(i===qs.length)return finish(title,key,right,n);
+    const item=qs[i],isWord=Array.isArray(item),answer=isWord?item[0]:item,parts=isWord?[...answer]:answer.split(' '),sep=isWord?'':' ';
+    let mix=shuffle(parts);while(mix.join(sep)===answer)mix=shuffle(parts);
+    const {p}=panel(title,`${i+1} من ${n}`);
+    p.append(el('div','q',isWord?`التعريف: ${item[1]}`:'رتّبي الكلمات لتكوّني العبارة'));
+    const slots=el('div','row slots'),bank=el('div','row'),msg=el('div','msg'),nav=el('div','row');msg.setAttribute('role','status');
+    const picked=[];let done=false;
+    const paint=()=>{slots.replaceChildren(...picked.map((b,k)=>btn(b.textContent,'tile',()=>{if(done)return;picked.splice(k,1);b.classList.remove('used');msg.textContent='';paint()})));
+      if(isWord&&picked.length){slots.append(el('div','q',picked.map(b=>b.textContent).join('')))}};
+    const end=good=>{done=true;if(good)right++;award(good);say(msg,good,good?praise():`الصواب: ${answer}`);
+      [...bank.children,...slots.children].forEach(b=>b.disabled=true);
+      nav.replaceChildren(btn(i===qs.length-1?'النتيجة':'التالي','primary',()=>{i++;next()}))};
+    mix.forEach(t=>bank.append(btn(t,'tile',e=>{
+      const b=e.currentTarget;if(done||b.classList.contains('used'))return;
+      b.classList.add('used');picked.push(b);paint();
+      if(picked.length===parts.length){
+        if(picked.map(x=>x.textContent).join(sep)===answer)end(true);
+        else{beep(false);say(msg,false,'ليس بعد. اضغطي على ما تريدين إرجاعه وحاولي مرة أخرى.')}
+      }
+    })));
+    nav.append(btn('أظهري الحل','',()=>end(false)));
+    p.append(slots,bank,msg,nav);
+  })();
+}
+
+const SYN=[['الحصيف','العاقل'],['الجَلَد','الصبر'],['الفطنة','الذكاء'],['الوجيز','الموجز'],['الأفول','الغروب'],['الوهن','الضعف'],['السؤدد','المجد'],['الأريب','الماهر']];
+const ANT=[['الإسهاب','الإيجاز'],['الغنى','الفقر'],['الإقبال','الإدبار'],['الشحّ','السخاء'],['الصفاء','الكدر'],['القنوط','الأمل'],['الحزم','التهاون'],['الظهور','الخفاء']];
+function matchGame(){
+  const {p}=panel('وصل الكلمات');
+  p.append(el('div','q','ماذا تريدين أن تصلي؟'));
+  const r=el('div','row');r.append(btn('الكلمة ومرادفها','primary',()=>play(SYN,'صِلي الكلمة بمرادفها')),btn('الكلمة وضدها','primary',()=>play(ANT,'صِلي الكلمة بضدها')));p.append(r);
+  function play(list,title){
+    const set=shuffle(list).slice(0,5),{p,c}=panel(title,'المتبقي: 5');
+    const cols=el('div','cols'),A=el('div'),B=el('div'),msg=el('div','msg');msg.setAttribute('role','status');
+    let sel=null,left=5,tries=0;
+    shuffle(set).forEach(pair=>A.append(btn(pair[0],'',e=>{A.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));sel={pair,b:e.currentTarget};sel.b.classList.add('sel');msg.textContent=''})));
+    shuffle(set).forEach(pair=>B.append(btn(pair[1],'',e=>{
+      if(!sel){say(msg,false,'اختاري كلمة من العمود الأيمن أولًا');return}
+      const good=sel.pair===pair,b=e.currentTarget;tries++;award(good);
+      sel.b.classList.remove('sel');
+      if(good){[sel.b,b].forEach(x=>{x.classList.add('ok');x.disabled=true});left--;c.textContent='المتبقي: '+left;say(msg,true,praise())}
+      else say(msg,false,'حاولي مرة أخرى');
+      sel=null;
+      if(!left){const r=el('div','row');r.append(btn('النتيجة','primary',()=>finish(title,'match',5,tries)));p.append(r)}
+    })));
+    cols.append(A,B);p.append(cols,msg);
+  }
+}
+
+const SENT={'اسمية':['العلمُ نورٌ','اللغةُ هويةُ الأمةِ','الصدقُ منجاةٌ','في الكتبِ عبرةٌ','الأدبُ مرآةُ المجتمعِ','القراءةُ غذاءُ العقلِ'],'فعلية':['كتبتِ الطالبةُ الدرسَ','يسعى المجتهدُ إلى النجاحِ','تتحدثُ الطالباتُ بالفصحى','قد أفلحَ المؤمنونَ','أحبُّ لغتي','نجحتِ الفتاةُ في الاختبارِ']};
+function typesGame(){
+  const all=shuffle(Object.entries(SENT).flatMap(([t,ws])=>ws.map(w=>[w,t]))).slice(0,10);let i=0,right=0;
+  (function next(){
+    if(i===all.length)return finish('اسمية أم فعلية','types',right,all.length);
+    const [w,t]=all[i],{p}=panel('اسمية أم فعلية',`الجملة ${i+1} من ${all.length}`);
+    p.append(el('div','q',w));
+    const box=el('div','opts'),msg=el('div','msg'),nav=el('div','row');msg.setAttribute('role','status');
+    Object.keys(SENT).forEach(k=>box.append(btn(k,'',e=>{
+      const good=k===t;[...box.children].forEach(b=>{b.disabled=true;if(b.textContent===t)b.classList.add('ok')});
+      if(good)right++;else e.currentTarget.classList.add('no');
+      award(good);say(msg,good,good?praise():`الصواب: جملة ${t}`);
+      nav.append(btn(i===all.length-1?'النتيجة':'التالي','primary',()=>{i++;next()}));
+    })));
+    p.append(box,msg,nav);
+  })();
+}
+
+const FACTS=[
+['متى نحتفل بها؟','يوم 18 ديسمبر. اعتمدت الأمم المتحدة العربية لغةً رسمية عام 1973م، وقررت اليونسكو عام 2012م الاحتفاء بهذا اليوم.'],
+['كم يتحدث بها؟','يتحدث بها يوميًا أكثر من 400 مليون إنسان في أنحاء العالم.'],
+['لغة الاشتقاق','تقوم العربية على الجذر والوزن. من الجذر «كتب» تأتي: كتاب، كاتبة، مكتبة، مكتوب، يكتب.'],
+['فن الخط العربي','الكوفي والثلث والنسخ والديواني والرقعة. وقد أُدرج الخط العربي في قائمة اليونسكو للتراث الثقافي غير المادي عام 2021م.'],
+['لغة القرآن','﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾ [يوسف: 2]'],
+['لماذا الضاد؟','تُلقَّب بلغة الضاد لأن هذا الحرف تتميز به العربية في نطقها.'],
+['كيف أخدم لغتي؟','أقرأ كل يوم، وأتحدث بفصاحة، وأكتب بلغة سليمة، وأتعلم مفردة جديدة وأستعملها.']
+];
+function facts(){
+  if(!S.done.includes('about'))S.done.push('about');
+  const {p}=panel('اعرفي لغتكِ','اضغطي البطاقة لتكشفي الجواب');
+  const g=el('div','facts');
+  FACTS.forEach(([q,a])=>{const b=btn(q,'fact',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?a:q});b.setAttribute('aria-pressed','false');g.append(b)});
+  p.append(g);
+}
+const GAMES=[
+['about','ض','اعرفي لغتكِ','بطاقات معلومات تنقلب بالضغط','#f2d08c'],
+['quiz','؟','مسابقة الضاد','عشرة أسئلة في النحو والبلاغة والأدب','#e8b4c8'],
+['spell','ء','الإملاء الصحيح','اختاري الكتابة الصحيحة للكلمة','#a8dcc0'],
+['letters','أب','رتّبي المصطلح','كوّني المصطلح من تعريفه','#9fd0e6'],
+['proverb','قل','رتّبي العبارة','أعيدي بناء أبيات وحِكم','#bcb6e8'],
+['match','⇄','وصل الكلمات','المرادفات والأضداد','#b8d8d0'],
+['types','فِ','اسمية أم فعلية','صنّفي الجملة بسرعة','#f0b9a0']
+];
+function home(){
+  const hero=el('section','hero'),t=el('div');
+  t.append(el('div','byline','إعداد المعلمة: حنان المطرفي'),el('h1','','اليوم العالمي للغة العربية'),el('p','','18 ديسمبر 2026م · منصة التحديات اللغوية لطالبات المرحلة الثانوية'));
+  const d=el('div','dad','ض');d.setAttribute('aria-hidden','true');hero.append(t,d);
+  const L=el('div','letters');L.setAttribute('aria-hidden','true');
+  'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('').forEach((ch,k)=>{const sp=el('span','',ch);sp.style.cssText=`left:${(k*37)%94}%;top:${(k*53)%84}%;font-size:${34+(k*17)%46}px;transform:rotate(${((k*29)%50)-25}deg)`;L.append(sp)});
+  hero.prepend(L);
+  const prog=el('div','progress');prog.append(el('span','',`أنجزتِ ${S.done.length} من 7 تحديات · نقاطكِ ${S.total}`));
+  const g=el('div','grid');
+  GAMES.forEach(([k,icon,name,desc,col])=>{const b=btn('', 'game',()=>go(k)),badge=el('span','badge',icon),s=el('span');b.style.setProperty('--c',col);badge.setAttribute('aria-hidden','true');s.append(el('b','',name),el('small','',desc));b.append(badge,s);g.append(b)});
+  app.replaceChildren(hero,prog,g);
+}
+const VIEWS={home,about:facts,quiz:()=>choiceGame('quiz','مسابقة الضاد',QUIZ,10),
+spell:()=>choiceGame('spell','الإملاء الصحيح',SPELL.map(w=>['أي الكلمات كُتبت كتابة صحيحة؟',...w]),10),
+letters:()=>orderGame('letters','رتّبي المصطلح',WORDS,5),proverb:()=>orderGame('proverb','رتّبي العبارة',WISDOM,4),
+match:matchGame,types:typesGame};
+let current='home';
+function show(k){current=VIEWS[k]?k:'home';VIEWS[current]();drawScores();document.getElementById('scores').hidden=['home','about'].includes(current)&&!S.teams;window.scrollTo(0,0)}
+function go(k){if(location.hash.slice(1)===k)show(k);else{try{location.hash=k}catch(e){show(k)}}}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.getElementById('homeBtn').onclick=()=>go('home');
+document.getElementById('modeBtn').onclick=e=>{S.teams=!S.teams;S.score=[0,0];S.turn=0;S.solo=0;e.currentTarget.textContent=S.teams?'إيقاف مسابقة الفريقين':'تشغيل مسابقة الفريقين';e.currentTarget.setAttribute('aria-pressed',S.teams);show(current)};
+document.getElementById('soundBtn').onclick=e=>{S.sound=!S.sound;e.currentTarget.textContent='الصوت: '+(S.sound?'يعمل':'متوقف')};
+show(location.hash.slice(1));
+</script>
+
+</html>
